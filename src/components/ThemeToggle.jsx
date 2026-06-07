@@ -18,7 +18,7 @@ export const ThemeToggle = () => {
 
   const toggleTheme = () => {
     document.documentElement.classList.toggle("dark");
-    const newTheme = isDarkMode ? "light" : "dark";
+    const newTheme = isDarkMode ? "dark" : "light";
     localStorage.setItem("theme", newTheme);
     setIsDarkMode(!isDarkMode);
   };
@@ -35,7 +35,7 @@ export const ThemeToggle = () => {
       {isDarkMode ? (
         <Sun className="w-5 h-5 text-yellow-300" />
       ) : (
-        <Moon className="w-5 h-5 text-blue-900 dark:text-blue-300" />
+        <Moon className="w-5 h-5 text-blue-900 dark:text-blue-900" />
       )}
     </button>
   );
