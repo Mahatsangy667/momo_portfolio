@@ -7,18 +7,20 @@ export const ThemeToggle = () => {
 
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
-    if (storedTheme === "dark") {
+    if (storedTheme === "light") {
+      setIsDarkMode(false);
+      document.documentElement.classList.remove("dark");
+    } else {
+      // Pas de thème stocké OU "dark" → dark mode par défaut
+      localStorage.setItem("theme", "dark");
       setIsDarkMode(true);
       document.documentElement.classList.add("dark");
-    } else {
-      localStorage.setItem("theme", "light");
-      setIsDarkMode(false);
     }
   }, []);
 
   const toggleTheme = () => {
     document.documentElement.classList.toggle("dark");
-    const newTheme = isDarkMode ? "dark" : "light";
+    const newTheme = isDarkMode ? "light" : "dark";
     localStorage.setItem("theme", newTheme);
     setIsDarkMode(!isDarkMode);
   };
